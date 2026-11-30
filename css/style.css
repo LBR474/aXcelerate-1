@@ -1,4 +1,3 @@
-
 /* Basic reset */
 * {
   box-sizing: border-box;
@@ -25,6 +24,8 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 32px;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Top utility bar */
@@ -101,16 +102,18 @@ body {
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
   position: relative;
   z-index: 10;
+  
 }
 
 .header-main-inner {
   height: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
   min-width: 0;
-  padding-bottom: 22px;
+  padding-bottom: 0px;
+  
 }
 
 .main-nav {
@@ -123,20 +126,28 @@ body {
 }
 
 .header-logo {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
   flex: 0 0 224px;
-  width: 224px;
+  width: 234px;
   min-width: 224px;
-  max-width: 224px;
-  transform: translateY(-9px);
+  max-width: 234px;
+  height: 60px;
+  /* //transform: translateY(-1px); */
+  
+  
 }
 
 .header-logo svg {
   display: block;
   width: 100%;
-  height: auto;
-  /* border: 2px red solid; */
+  height: 100%;
+  transform: translateY(5px);
+  
 }
+
 
 .login-link {
   color: #69c83b;
@@ -164,58 +175,51 @@ body {
   white-space: nowrap;
 }
 
-/* Vertical alignment adjustment */
-.main-nav {
-  transform: translateY(-10px);
-}
+
+
 
 /* Empty page area */
 
 /* Opening logo stage */
 
 .logo-stage {
-    position: relative;
-    width: 100%;
-    min-height: 320px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 50px 24px;
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 24px;
 }
 
 .logo-stage svg {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 }
 
 .page-content {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .hero-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    opacity: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
 }
 
 .tablet-controls {
   display: none;
 }
 
-
-
-
-
-
-
-
+#svg1 {
+  visibility: hidden;
+}
 
 /* Tablet breakpoint */
 @media (max-width: 1000px) {
-
   /* Hide desktop navigation */
   .header-top,
   .main-nav,
@@ -238,10 +242,17 @@ body {
   .header-logo {
     flex: 0 1 454px;
     width: 454px;
+    height: 79px;
     min-width: 0;
     max-width: 454px;
     transform: none;
   }
+ 
+
+.header-logo svg {
+  height: 100%;
+  transform: translateY(0);
+}
 
   /* Tablet controls */
   .tablet-controls {
@@ -252,13 +263,13 @@ body {
   }
 
   .account-icon {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  align-items: center;
-  justify-content: center;
-  color: #d3d3d3;
-}
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    color: #d3d3d3;
+  }
 
   .account-icon svg {
     width: 30px;
@@ -288,7 +299,6 @@ body {
     border-radius: 2px;
     color: #d3d3d3;
   }
-
 }
 
 @media (max-width: 700px) {
@@ -302,34 +312,43 @@ body {
   }
 
   .header-logo {
-  flex: 0 1 200px;
-  width: 200px;
-  min-width: 0;
-  max-width: 200px;
-}
+    flex: 0 1 200px;
+    width: 200px;
+    height: 75px;
+    padding-left: 10px;
 
-.tablet-controls {
-  gap: 10px;
-}
+    min-width: 0;
+    max-width: 200px;
+  }
 
-.account-icon {
-  width: 24px;
-  height: 24px;
-}
+   .header-logo svg {
+    height: 100%;
+    
+    transform: translateY(20px);
+  }
+  
+  .tablet-controls {
+    gap: 10px;
+  }
 
-.account-icon svg {
-  width: 22px;
-  height: 22px;
-}
+  .account-icon {
+    width: 24px;
+    height: 24px;
+  }
 
-.hamburger {
-  width: 26px;
-  height: 26px;
-  gap: 5px;
-}
+  .account-icon svg {
+    width: 22px;
+    height: 22px;
+  }
 
-.hamburger span {
-  width: 20px;
-  height: 1.8px;
-}
+  .hamburger {
+    width: 26px;
+    height: 26px;
+    gap: 5px;
+  }
+
+  .hamburger span {
+    width: 20px;
+    height: 1.8px;
+  }
 }

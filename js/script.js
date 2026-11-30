@@ -27,6 +27,10 @@ const blueLetterOrder = [
 
 const xParts = [xPart1, xPart2, xPart3];
 
+gsap.set(logo, {
+  visibility: "visible",
+});
+
 // Set transform origins for the individual SVG pieces
 gsap.set(xParts, {
   transformOrigin: "50% 50%",
@@ -54,7 +58,7 @@ timeline.fromTo(
     
   },
   {
-    duration: 4.8,
+    duration: 2.8,
     motionPath: {
       path: [
         { x: 20, y: 0 },
@@ -84,7 +88,7 @@ timeline.fromTo(
     scale: 0.85,
   },
   {
-    duration: 4.8,
+    duration: 2.8,
     motionPath: {
       path: [
         { x: 420, y: 0 },
@@ -113,7 +117,7 @@ timeline.fromTo(
     scale: 0.85,
   },
   {
-    duration: 4.8,
+    duration: 2.8,
     motionPath: {
       path: [
         { x: 0, y: 420 },
@@ -158,29 +162,41 @@ timeline.to(blueLetterOrder, {
   ease: "power2.out",
   stagger: 0.06,
 });
+
+
+timeline.call(() => {
+  console.log("Logo reveal complete");
+  console.log("Logo position:", logo.getBoundingClientRect());
+});
 // Capture the completed logo's position
 timeline.add(() => {
+  console.log("BEFORE MOVE:", logo.getBoundingClientRect());
+
   const state = Flip.getState(logo);
 
-  // Move the SAME SVG into the header
   headerLogo.appendChild(logo);
 
-  // Animate the logo into its header position
+  console.log("HEADER:", headerLogo.getBoundingClientRect());
+  console.log("LOGO AFTER MOVE:", logo.getBoundingClientRect());
+
+  
+  gsap.set(logo, {
+    attr: {
+      viewBox: "0 0 324.47299 49.043337",
+    },
+  });
+
+  console.log("AFTER VIEWBOX:", logo.getBoundingClientRect());
+
   Flip.from(state, {
     duration: 1.5,
     ease: "power2.inOut",
     absolute: true,
-  });
-
-  // Smoothly restore the original viewBox proportions
-  gsap.to(logo, {
-    attr: {
-      viewBox: "0 -50 324.47299 49.043337",
-    },
-    duration: 1.5,
-    ease: "power2.inOut",
+    scale: false,
   });
 });
+
+console.log("LOGO BEFORE FLIP:", logo.getBoundingClientRect());
 
 // Fade in the hero image
 timeline.to(
